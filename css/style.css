@@ -1,0 +1,714 @@
+@import url('https://fonts.googleapis.com/css2?family=Nova+Square&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Nova+Square&display=swap');
+/* ========================================================================= */
+/* 1. VARIÁVEIS GLOBAIS E RESET BÁSICO */
+/* ========================================================================= */
+html{
+    scroll-behavior: smooth;
+}
+
+:root {
+    /* Cores principais, fáceis de mudar centralmente */
+    --primary-color: #013E63; /* Azul/Violeta para destaque */
+    --secondary-color: #fff; /* Branco/Fúcsia para CTAs secundários */
+    --text-color: #EDEDED;
+    --light-text-color: #f4f4f4;
+    --background-color: #ffffff;
+    --dark-background-color: #1a1a1a;
+    justify-content: space-around;
+    
+    /* Tipografia */
+    --font-primary:Nova Square ;
+    --font-segundary: Inter;
+    
+}
+
+/* Reset Básico para consistência entre navegadores */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    color: var(--text-color);
+    background-color: var(--background-color);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+/* Container de largura máxima centralizado */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--secondary-color);
+}
+
+ul {
+    list-style: none;
+}
+
+
+/* ========================================================================= */
+/* 2. CABEÇALHO (HEADER) E NAVEGAÇÃO */
+/* ========================================================================= */
+.topo{
+    width: 100%;
+    height: auto;
+    position: fixed;
+    padding: 32px;
+    background-color: #12165D;
+    z-index: 10; /* Garante que o menu fique acima do vídeo */
+}
+
+.navbar{
+    width: 100%;
+    height: auto;
+    align-items: center;
+    /* Remove a quebra "space-between" e centraliza o que sobrou */
+    justify-content: center; 
+    display: flex;
+    /* Adiciona referência para posicionamento absoluto do logo */
+    position: relative; 
+}
+
+.img-brand{
+    width: 160px;
+    height: 90px;
+
+}
+
+.art-core{
+    font-size: 2rem;
+}
+
+
+.nav-list{
+    width: 60%;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    list-style: none;
+    box-shadow: #000000;
+}
+
+
+.nav-link{
+        font-weight: 700;
+        text-decoration: none;
+        color: #ffffff;
+}
+
+/* Estilo do Botão Hamburguer (Inicialmente escondido em desktop) */
+.menu-toggle {
+    display: none; 
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    position: relative; 
+    z-index: 1001; 
+}
+
+/* Estilização das barras do ícone hamburguer */
+.hamburguer-icon,
+.hamburguer-icon::before,
+.hamburguer-icon::after {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--primary-color);
+    transition: transform 0.3s, opacity 0.3s;
+    border-radius: 2px;
+}
+
+.hamburguer-icon::before,
+.hamburguer-icon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+}
+
+/* Posiciona as barras superior e inferior */
+.hamburguer-icon::before {
+    transform: translateY(-8px);
+}
+
+.hamburguer-icon::after {
+    transform: translateY(8px);
+}
+
+/* Estado de Abertura (Cria um X) */
+.menu-toggle[aria-expanded="true"] .hamburguer-icon {
+    background-color: transparent; /* Esconde a barra do meio */
+}
+
+.menu-toggle[aria-expanded="true"] .hamburguer-icon::before {
+    transform: rotate(45deg); /* Rotaciona a barra superior */
+}
+
+.menu-toggle[aria-expanded="true"] .hamburguer-icon::after {
+    transform: rotate(-45deg); /* Rotaciona a barra inferior */
+}
+
+
+/* ========================================================================= */
+/* 3. BOTÕES (CTAs) */
+/* ========================================================================= */
+.cta-button {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 24px;
+    font-weight: bold;
+    text-align: center;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.cta-button:hover {
+    transform: translateY(-2px);
+}
+
+.primary {
+    background-color: var(--primary-color);
+    color: var(--light-text-color);
+    border: 2px solid #12165D;
+    font-family: var(--font-segundary);
+}
+
+.primary:hover {
+    background-color: #303f9f00; /* Tom mais escuro */
+    color: var(--light-text-color);
+}
+
+.secondary {
+    height: 52px;
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(#12165D);
+    font-family: var(--font-segundary);
+}
+
+.secondary:hover {
+    background-color: var(--primary-color);
+    color: var(--light-text-color);
+}
+
+/* ========================================================================= */
+/* 4. HERO SECTION - ESTILOS PARA O VÍDEO DE FUNDO */
+/* ========================================================================= */
+.hero-section {
+    position: relative; /* Ponto de referência para posicionar o vídeo */
+    padding-top: 0;
+    height: 800px;
+    background-color: #000000; /* Fundo preto para cobrir as bordas */
+    text-align: center;
+    /* Linha de background-image removida para usar o elemento <video> */
+    background-repeat: no-repeat;
+    background-size: cover;
+    overflow: hidden; /* Garante que o vídeo não saia da seção */
+}
+
+/* Contêiner que posiciona o VÍDEO em tela cheia na seção */
+.video-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Coloca o vídeo por baixo do conteúdo */
+    overflow: hidden;
+}
+
+#video-player {
+    /* Propriedades para cobrir e centralizar o vídeo em tela cheia */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centralização perfeita */
+    min-width: 100%;
+    min-height: 100%;
+    width: auto; /* Mantém a proporção */
+    height: auto; /* Mantém a proporção */
+    object-fit: cover; /* Garante que cubra, mantendo a proporção */
+}
+
+/* O Conteúdo (texto, botões) precisa estar acima do vídeo */
+.container-hero-content, .card-container-hero {
+    position: relative;
+    z-index: 2; /* Garante que o conteúdo fique acima do vídeo (z-index: 1) */
+}
+
+.container-hero-content{
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding-top: 300px;
+    text-align: center;
+}
+
+.hero-img{
+    background-size: cover;
+    z-index: 0;
+}
+
+.hero-title {
+    text-align: center;
+
+    font-size: 3em;
+    margin-bottom:20px;
+    line-height: 1.1;
+    color: var(--light-text-color);
+
+}
+
+.hero-subtitle {
+    font-family: var(--font-segundary);
+    font-size: 1.3em;
+    /* Ajuste de variáveis para o espaçamento */
+    margin-bottom: 2px; 
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    color: #EDEDED;
+}
+
+.text-card-hero{
+    display: flex;
+    background-color: #ccc;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    /* Ajuste de variáveis para o espaçamento */
+    gap: 10px; 
+}
+
+.card-container-hero{
+    height: 600px;
+    width: 100%;
+    display: flex;
+    position: relative;
+    flex-wrap: wrap;
+    margin-top: 32px;
+    justify-content:center;
+    align-items: center;
+    z-index: 3;
+    
+}
+
+.section-title{
+    display: flex;
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin-top: 60px;
+    margin-left: 64px;
+}
+
+.card-hero{
+    height: 300px;
+    width: 300px;
+}
+
+.img-card-hero{
+    width: 300px;
+    height: 300px;
+    
+}
+
+/* ========================================================================= */
+/* 5. SEÇÕES GERAIS E TÍTULOS */
+/* ========================================================================= */
+
+.about-section {
+    /* Mantém a imagem de fundo e a cor escura */
+    background-image: url(../assets/img-sobre.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 900px;
+    padding: 100px 0; /* Espaçamento superior e inferior */
+    
+    /* Remove as regras de display/flex-direction/padding antigas */
+}
+
+/* Contêiner de Grade para as Duas Colunas de Conteúdo */
+.about-content-grid {
+    display: grid;
+    /* Divide o contêiner em duas colunas de tamanho igual */
+    grid-template-columns: 1fr 1fr; 
+    /* Espaçamento entre as colunas */
+    gap: 50px; 
+    /* Alinha o conteúdo ao centro verticalmente */
+    align-items: center; 
+    /* Adicione um padding horizontal interno para garantir que o texto não toque nas bordas em telas grandes */
+    padding: 0 20px; 
+    
+    /* Z-index para garantir que o conteúdo fique acima do fundo */
+    position: relative; 
+    z-index: 1; 
+}
+
+/* Estilo para a coluna de texto principal (esquerda no design) */
+.about-text-column {
+    color: var(--light-text-color);
+    padding-top: 100px;
+}
+
+.h1-sobre {
+    /* Retiramos as regras desnecessárias de display/justify/align */
+    display: block; 
+    text-align: left; /* Título desalinhado à esquerda na coluna */
+    margin-bottom: 30px;
+}
+
+.sobre {
+    /* O elemento <h1> já está estilizado pelo .sobre. Usamos apenas para o título aqui. */
+    font-size: 2.5em; /* Aumenta um pouco para destaque */
+    color: #fff;
+    width: auto;
+    height: auto;
+    padding-top: 0;
+}
+
+.main-description {
+    font-size: 1.1em;
+    line-height: 1.8;
+    color: #EDEDED;
+    /* Alinhamento conforme o design */
+    text-align: left; 
+}
+
+
+/* Estilo para a coluna de detalhes (direita no design) */
+.about-details-column {
+    color: #EDEDED;
+    padding-top: 200px;
+}
+
+.text-descrition .sobre {
+    /* Título secundário/texto de introdução na coluna da direita */
+    font-size: 1.2em;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    width: 100%; /* Ajusta a largura para o contêiner */
+    height: auto;
+    padding-top: 0;
+}
+
+.about-images {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.about-img {
+    width: 48%; /* Quase metade do espaço na coluna */
+    height: auto;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+
+.img-sobre-container {
+    /* Centraliza o botão dentro da coluna de detalhes */
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* O restante da sua Seção 5 (text-sobre-container, text-sobre) pode ser removido ou limpo, pois não são mais necessários com a nova estrutura de grid. */
+
+
+
+
+/* ========================================================================= */
+/* 7. SEÇÃO PROJETOS */
+/* ========================================================================= */
+.projects-section {
+    background-image: url(../assets/img-3.png);
+    background-repeat: no-repeat;
+    height: 1400px;
+    width: 100%;
+    background-position: center;
+    background-size: cover;
+}
+
+.container-design {
+    height: 400px;
+    width: 80%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    position: absolute;  /* ISSO QUEBRA NO CELULAR */
+    margin-top: 80px;
+    gap: 32px;
+}
+
+
+
+.view-all{
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.card-design{
+    width: 280px;
+    height: 280px;
+}
+
+
+.design-card{
+    background-size: cover;
+}
+
+
+/* ========================================================================= */
+/* 8. SEÇÃO CONTATO/FORMULÁRIO */
+/* ========================================================================= */
+.contact-section {
+    background-image: url(../assets/img-4.png);
+    color: #fff;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 100%;
+    height: 800px;
+    
+
+}
+
+.titulo-contatos{
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    gap: 22px;
+    padding-top: 140px;
+
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 20px auto; /* Centraliza o formulário */
+    padding-top: 60px;
+    border: 4px solid #12165d00;
+    border-radius: 8px;
+    background-color: #ffffff00;
+}
+
+
+
+.art-core-1{
+    display: flex;
+    justify-content: right;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 4px solid #12165D;
+    color: #ffffff;
+    border-radius: 4px;
+    font-family: inherit; /* Garante que a fonte seja a mesma */
+    background-color: #99282800;
+}
+
+.contact-form .cta-button {
+    width: 100%;
+    margin-top: 10px;
+    background-color: #013E63;
+    border-color: #12165D;
+}
+
+.contact-form .cta-button:hover{
+    background-color: #569dc905;
+}
+
+
+/* ========================================================================= */
+/* 9. RODAPÉ (FOOTER) */
+/* ========================================================================= */
+.footer {
+    background-color: #013E63;
+    color: var(--light-text-color);
+    /* Ajuste de variáveis para o espaçamento */
+    padding: 50px 0 20px 0; 
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    /* Ajuste de variáveis para o espaçamento */
+    gap: 30px; 
+    /* Ajuste de variáveis para o espaçamento */
+    margin-bottom: 30px; 
+}
+
+.footer-title {
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.footer-links a {
+    color: #ffffff;
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9em;
+}
+
+.footer-links a:hover {
+    color: #777;
+}
+
+.social-links {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.social-links .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background-color: #12165D;
+    border-radius: 50%;
+    font-weight: bold;
+    color: var(--light-text-color);
+}
+
+.newsletter-form {
+    display: flex;
+}
+
+.newsletter-form input {
+    padding: 8px;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    width: 70%;
+}
+
+.newsletter-form button {
+    padding: 8px;
+    border: none;
+    background-color: var(--secondary-color);
+    color: var(--light-text-color);
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    width: 30%;
+}
+
+.footer-bottom {
+    text-align: center;
+    /* Ajuste de variáveis para o espaçamento */
+    padding-top: 10px; 
+    border-top: 1px solid #12165D;
+    font-size: 0.8em;
+    color: #12165D;
+}
+
+/* ========================================================================= */
+/* 10. MEDIA QUERIES (RESPONSIVIDADE) - Ajustes para Mobile */
+/* ========================================================================= */
+@media (max-width: 768px) {
+    /* Ajustes gerais de tipografia e espaçamento para mobile */
+    .hero-title {
+        font-size: 2.5em;
+    }
+
+    .hero-subtitle {
+        font-size: 1.1em;
+    }
+    
+    .hero-actions {
+        flex-direction: column; /* Botões empilhados */
+    }
+
+    .section-title {
+        font-size: 1.8em;
+    }
+
+    /* ********** NAVEGAÇÃO MOBILE ********** */
+    
+    /* Mostra o botão em telas menores */
+    .menu-toggle {
+        display: block;
+    }
+
+    /* Esconde o nav-list (o menu) por padrão em mobile */
+    .nav-list {
+        position: absolute;
+        top: 96px; /* Ajustado para começar abaixo do header fixo (padding 32px * 2 = 64px, mas melhor garantir) */
+        left: 0;
+        width: 100%;
+        height: 0; /* Escondido por padrão, controlado pelo JS */
+        overflow: hidden;
+        background-color: #12165D; /* Cor de fundo do menu */
+        flex-direction: column; /* Links empilhados */
+        align-items: center;
+        transition: height 0.3s ease-in-out;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        padding: 0; 
+    }
+
+    /* Estado OPEN: O JS adiciona esta classe para revelar o menu */
+    .nav-list.open {
+        height: 250px; /* Altura suficiente para mostrar todos os links */
+        padding: 10px 0;
+    }
+    
+    .nav-list li {
+        width: 100%;
+        text-align: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Separador */
+    }
+
+    .nav-list a {
+        display: block;
+        padding: 15px;
+        color: var(--light-text-color); /* Cor clara no fundo escuro */
+        font-size: 1.1em;
+    }
+    
+    /* ********** RODAPÉ MOBILE ********** */
+    .footer-grid {
+        grid-template-columns: 1fr; /* Colunas empilhadas no rodapé */
+        text-align: center;
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+
+    .newsletter-form {
+        max-width: 300px;
+        margin: 0 auto;
+    }
+}
